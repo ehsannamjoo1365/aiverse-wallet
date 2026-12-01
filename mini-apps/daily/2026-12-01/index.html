@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Watch-only Address Privacy Inspector</title>
+<style>
+:root{color-scheme:dark;--bg:#07172f;--panel:#102c4b;--accent:#35d5c4;--text:#eefbf8;--muted:#a9c5d1}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#07172f,#102c4b);color:var(--text);font:16px Tahoma,Arial,sans-serif;padding:24px}
+main{max-width:900px;margin:auto}.notice{border:1px solid #b98536;background:#3b2b16;color:#ffe6b2;padding:14px;border-radius:14px;margin:18px 0}
+.card{background:#102c4b;border:1px solid #31536d;border-radius:18px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+label{display:block;color:var(--muted);margin-bottom:6px}input,select,button{font:inherit;border-radius:10px;padding:12px;width:100%}input,select{background:#071d35;color:white;border:1px solid #52748c}
+button{border:0;background:var(--accent);color:#062a2b;font-weight:bold;cursor:pointer}.secondary{background:#25455e;color:white}.entry{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #31536d;padding:12px 0;flex-wrap:wrap}
+small,.muted{color:var(--muted)}code{direction:ltr;display:inline-block;background:#061326;padding:5px 8px;border-radius:6px}
+</style></head>
+<body><main>
+<h1>AIVerse Wallet · Privacy Inspector</h1><p class="muted">نمونه محلی برای مرتب‌سازی دفترچه آدرس‌های عمومی</p>
+<div class="notice"><b>فقط Watch-only:</b> هرگز seed phrase، کلید خصوصی یا رمز وارد نکنید. این ابزار به بلاک‌چین متصل نمی‌شود، موجودی را نمی‌خواند و checksum یا مالکیت آدرس را تأیید نمی‌کند. داده‌ها فقط تا زمان بستن صفحه در حافظه همین تب هستند.</div>
+<section class="card"><h2>افزودن آدرس عمومی</h2><div class="grid">
+<div><label for="network">شبکه</label><select id="network"><option>BTC</option><option>BCH</option><option>XRP</option><option>ADA</option><option>TRON</option><option>Ethereum</option><option>BNB Smart Chain</option><option>Solana</option></select></div>
+<div><label for="label">برچسب اختیاری</label><input id="label" maxlength="40" placeholder="مثلاً کیف پول سرد"></div>
+<div><label for="address">آدرس عمومی</label><input id="address" dir="ltr" autocomplete="off" placeholder="Public address only"></div>
+</div><p><button id="add">افزودن به فهرست محلی</button></p><p id="message" role="status" aria-live="polite"></p></section>
+<section class="card"><div class="grid"><div><h2>فهرست بررسی</h2><p id="count" class="muted">۰ آدرس</p></div><div><label for="filter">فیلتر شبکه</label><select id="filter"><option value="">همه شبکه‌ها</option><option>BTC</option><option>BCH</option><option>XRP</option><option>ADA</option><option>TRON</option><option>Ethereum</option><option>BNB Smart Chain</option><option>Solana</option></select></div></div><div id="list"></div><p><button class="secondary" id="clear">پاک‌کردن فهرست این صفحه</button></p></section>
+</main>
+<script>
+const records=[];const $=id=>document.getElementById(id);
+function mask(v){if(v.length<12)return v.slice(0,3)+"…";return v.slice(0,7)+"…"+v.slice(-5)}
+function render(){const filter=$("filter").value;const shown=records.filter(r=>!filter||r.network===filter);$("count").textContent=records.length+" آدرس · "+records.filter(r=>!r.label.trim()).length+" بدون برچسب";$("list").replaceChildren();if(!shown.length){$("list").textContent="هنوز آدرسی ثبت نشده است.";return}shown.forEach((r)=>{const row=document.createElement("div");row.className="entry";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=r.label||"بدون برچسب";const detail=document.createElement("div");detail.innerHTML="";detail.append(document.createTextNode(r.network+" · "));const code=document.createElement("code");code.textContent=mask(r.address);detail.append(code);info.append(strong,detail);const remove=document.createElement("button");remove.className="secondary";remove.textContent="حذف";remove.style.width="auto";remove.addEventListener("click",()=>{records.splice(records.indexOf(r),1);render()});row.append(info,remove);$("list").append(row)})}
+$("add").addEventListener("click",()=>{const address=$("address").value.trim();const label=$("label").value.trim();if(!address){$("message").textContent="آدرس عمومی را وارد کنید.";return}if(records.some(r=>r.address===address&&r.network===$("network").value)){$("message").textContent="این رشته آدرس برای همین شبکه تکراری است.";return}records.push({network:$("network").value,label,address});$("address").value="";$("label").value="";$("message").textContent="فقط در حافظه همین صفحه اضافه شد؛ هیچ داده‌ای ارسال نشد.";render()});
+$("filter").addEventListener("change",render);$("clear").addEventListener("click",()=>{records.length=0;render();$("message").textContent="فهرست حافظه‌ای پاک شد."});render();
+</script></body></html>
