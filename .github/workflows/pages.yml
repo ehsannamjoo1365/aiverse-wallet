@@ -36,7 +36,7 @@ jobs:
         run: node --test scripts/test-address-validation.mjs
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -47,6 +47,9 @@ jobs:
       pages: write
       id-token: write
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
@@ -56,9 +59,6 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: .
-
-      - name: Check out repository
-        uses: actions/checkout@v4
 
       - name: Deploy to GitHub Pages
         id: deployment
