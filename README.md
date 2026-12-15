@@ -1,6 +1,6 @@
 # AIVerse Wallet
 
-AIVerse Wallet is being developed as a browser-based, non-custodial wallet project.
+AIVerse Wallet is a browser-based, watch-only public-address organizer and planned read-only portfolio monitor.
 
 > **Current status: UI prototype only. Not a real wallet.**
 >
@@ -8,12 +8,12 @@ AIVerse Wallet is being developed as a browser-based, non-custodial wallet proje
 
 ## Project goals
 
-- A Persian-first, responsive wallet interface.
-- A clear separation between watch-only portfolio features and signing capabilities.
-- Client-side key handling and transaction signing only after the security design and implementation are independently reviewed.
-- Explicit network selection and transaction previews.
-- No server-side collection of recovery phrases or private keys.
-- An assistant panel that will only be connected to an AI service through a carefully scoped backend; secrets must never be embedded in browser code.
+- A Persian-first, responsive watch-only public-address organizer.
+- Read-only portfolio snapshots, reports, and alerts may be added only after provider coverage, accuracy, cost, and terms are verified.
+- Keep public-address organization usable without any external API provider.
+- Never request or process private keys, seed phrases, wallet connections, signing permissions, or exchange credentials.
+- No custody, deposits, withdrawals, or asset transfers.
+- Any future AI assistant must use a carefully scoped backend; secrets must never be embedded in browser code.
 
 ## Current repository
 
@@ -41,7 +41,7 @@ GitHub Pages is available for public repositories on GitHub Free. Publishing fro
 - Never commit `.env` files, API keys, access tokens, private keys, seed phrases, wallet backups, or real user data.
 - Treat all balances in the current prototype as fictional.
 - Watch-only entries are stored in browser local storage, are not encrypted by this app, and do not sync across devices. Do not use shared or public devices for private address books.
-- Do not connect real funds until key generation, entropy, backup/recovery, derivation paths, address validation, signing, fee calculation, network handling, and transaction broadcasting have been implemented and independently audited.
+- This product is not a wallet for holding or moving funds. Never connect a wallet or enter credentials, private keys, seed phrases, or signing permissions.
 - GitHub Pages is static hosting; it cannot safely host private server-side API credentials or a trusted signing backend.
 - Report security issues privately to the repository owner. Do not publish exploit details in a public issue.
 
