@@ -5,7 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
-<title>AIVerse Wallet</title>
+<title>AIVerse Wallet | ردیاب آدرس رمزارز فقط‌خواندنی</title>
+<meta name="description" content="دفترچه فقط‌خواندنی برای ثبت و دسته‌بندی آدرس‌های عمومی رمزارز. بدون کلید خصوصی، بدون نگهداری دارایی و بدون امضای تراکنش.">
+<meta property="og:title" content="AIVerse Wallet | Watch-Only Address Tracker">
+<meta property="og:description" content="Organize public crypto addresses. No private keys, no custody, no transaction signing.">
+<meta property="og:type" content="website">
 <style>
 *{box-sizing:border-box}
 body{
@@ -72,33 +76,29 @@ footer{text-align:center;padding:30px;color:#8291a8}
 <body>
 <header>
  <div class="logo">◈ AIVerse Wallet</div>
- <button class="secondary" id="network">شبکه: آزمایشی</button>
+ <span class="muted">حالت فقط‌خواندنی · بدون اتصال زنجیره</span>
 </header>
 
 <main>
- <h1>کیف پول دیجیتال من</h1>
- <p class="muted">مدیریت دارایی‌ها در یک محیط یکپارچه</p>
+ <h1>ردیاب آدرس رمزارز فقط‌خواندنی</h1>
+ <p class="muted">آدرس‌های عمومی رمزارز را در یک دفترچه محلی ثبت و دسته‌بندی کنید؛ این نسخه هنوز داده زنده بلاکچین دریافت نمی‌کند.</p>
 
  <section class="grid">
   <div class="card">
-   <div class="muted">وضعیت اتصال شبکه</div>
-   <div class="balance" style="font-size:22px">متصل نیست</div>
-   <span class="muted">هیچ موجودی زنده‌ای دریافت نمی‌شود؛ این نسخه فقط دفترچه آدرس عمومی است.</span>
-   <div class="actions">
-    <button class="secondary" disabled aria-disabled="true">ارسال غیرفعال</button>
-    <button class="secondary" disabled aria-disabled="true">دریافت غیرفعال</button>
-   </div>
+   <div class="muted">وضعیت پایش بلاکچین</div>
+   <div class="balance" style="font-size:22px">غیرفعال</div>
+   <span class="muted">موجودی، تاریخچه تراکنش و هشدار زنده در این نسخه ارائه نمی‌شود.</span>
   </div>
 
   <div class="card">
-   <div class="muted">وضعیت امنیت</div>
-   <div class="balance" style="font-size:22px">نسخه آزمایشی</div>
-   <p class="muted">امضای تراکنش و نگهداری کلید هنوز فعال نیست.</p>
+   <div class="muted">حریم خصوصی</div>
+   <div class="balance" style="font-size:22px">فقط آدرس عمومی</div>
+   <p class="muted">اطلاعات دفترچه در حافظه محلی همین مرورگر ذخیره می‌شود؛ رمزگذاری یا همگام‌سازی ابری در این نسخه وجود ندارد.</p>
   </div>
  </section>
 
  <section class="card" style="margin-top:20px">
-  <h3>شبکه‌های تحت پوشش دفترچه آدرس</h3>
+  <h3>قالب‌های آدرس قابل ثبت</h3>
   <div class="asset"><span class="coin">Bitcoin · BTC</span><span class="muted">فقط آدرس عمومی</span></div>
   <div class="asset"><span class="coin">Bitcoin Cash · BCH</span><span class="muted">فقط آدرس عمومی</span></div>
   <div class="asset"><span class="coin">XRP Ledger</span><span class="muted">فقط آدرس عمومی</span></div>
@@ -110,16 +110,14 @@ footer{text-align:center;padding:30px;color:#8291a8}
  </section>
 
  <div class="notice">
-  هشدار امنیتی: این نسخه فقط نمونه رابط کاربری است.
-  برای استفاده با پول واقعی باید تولید و نگهداری امن کلید،
-  امضای محلی و بررسی شبکه پیاده‌سازی شود.
+  محدودیت مهم: بررسی قالب آدرس به معنی تأیید checksum، مالکیت آدرس یا اتصال به بلاکچین نیست. این محصول فقط برای سازمان‌دهی آدرس‌های عمومی است و دارایی نگهداری یا منتقل نمی‌کند.
  </div>
 </main>
 
 <div id="assistant">
  <strong>✦ دستیار هوشمند AIVerse</strong>
  <p id="answer" class="muted">
- سلام! من دستیار نمایشی کیف پول هستم.
+ سلام! من دستیار نمایشی AIVerse هستم.
  برای اتصال به مدل هوش مصنوعی باید API سمت سرور تنظیم شود.
  </p>
  <input id="question" placeholder="سوال خود را بنویسید...">
@@ -130,7 +128,7 @@ footer{text-align:center;padding:30px;color:#8291a8}
 </div>
 
 <footer>
- AIVerse Wallet · Prototype · Version 0.1.0
+ AIVerse Wallet · Watch-only prototype · Version 0.1.0
 </footer>
 
 <script>
@@ -142,9 +140,6 @@ function ask(){
  ' | اتصال واقعی دستیار هوش مصنوعی در نسخه بعدی اضافه می‌شود.';
  document.getElementById('question').value='';
 }
-document.getElementById('network').onclick=()=>{
- alert('این نسخه در حالت نمایشی است؛ شبکه واقعی متصل نیست.');
-};
 </script>
   <script src="./address-validation.js" defer></script>
   <script src="./watch-only.js" defer></script>
