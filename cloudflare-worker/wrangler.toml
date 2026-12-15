@@ -1,0 +1,9 @@
+name = "aiverse-wallet-api"
+main = "src/index.js"
+compatibility_date = "2026-12-15"
+
+[vars]
+# Set this to the exact origin of the deployed AIVerse frontend before enabling browser calls.
+APP_ORIGIN = "https://ehsannamjoo1365.github.io"
+
+# Add ZERION_API_KEY only as a Cloudflare Worker Secret.
