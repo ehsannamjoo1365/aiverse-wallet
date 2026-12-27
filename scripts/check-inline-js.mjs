@@ -8,7 +8,7 @@ const html = readFileSync(htmlPath, 'utf8');
 if (!/<html[^>]*lang=["']fa["'][^>]*dir=["']rtl["']|<html[^>]*dir=["']rtl["'][^>]*lang=["']fa["']/.test(html)) {
   throw new Error('Expected Persian RTL document metadata');
 }
-const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+const inlineScripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script(?:\s+[^>]*)?\s*>/gi)];
 let checked = 0;
 for (const match of inlineScripts) {
   const attrs = match[1] || '';
