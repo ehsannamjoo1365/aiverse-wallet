@@ -39,7 +39,6 @@ GitHub Pages is available for public repositories on GitHub Free. Publishing fro
 ## Security rules
 
 - Never commit `.env` files, API keys, access tokens, private keys, seed phrases, wallet backups, or real user data.
-- Treat all balances in the current prototype as fictional.
 - Watch-only entries are stored in browser local storage, are not encrypted by this app, and do not sync across devices. Do not use shared or public devices for private address books.
 - Do not connect real funds until key generation, entropy, backup/recovery, derivation paths, address validation, signing, fee calculation, network handling, and transaction broadcasting have been implemented and independently audited.
 - GitHub Pages is static hosting; it cannot safely host private server-side API credentials or a trusted signing backend.
